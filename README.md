@@ -2,11 +2,11 @@
 
 ##  Objetivo General
 
-Desarrollar, entrenar y comparar clasificadores supervisados usando **SVM**, **Árboles de Decisión** y **Regresión Logística**, aplicados a un caso técnico de detección de patrones en datos de comportamiento de usuarios en redes sociales.
+Desarrollar, entrenar y comparar clasificadores supervisados usando **Random Forest**, **SVM**, **Árboles de Decisión** y **Regresión Logística**, aplicados a un caso técnico de detección de patrones en datos de comportamiento de usuarios en redes sociales.
 
 ##  Descripción del Proyecto
 
-Este proyecto implementa y compara tres modelos de aprendizaje supervisado para predecir si un cliente realizará una compra basándose en características demográficas (edad, salario estimado y género). El análisis incluye:
+Este proyecto implementa y compara cuatro modelos de aprendizaje supervisado para predecir si un cliente realizará una compra basándose en características demográficas (edad, salario estimado y género). El análisis incluye:
 
 - **Análisis exploratorio de datos (EDA)**
 - **Preprocesamiento y escalado de variables**
@@ -35,7 +35,7 @@ supervised-classifiers-comparative-study/
     └── cross_validation_comparison.png
 ```
 
-## 🔧 Configuración del Entorno
+##  Configuración del Entorno
 
 ### Requisitos Previos
 - Python 3.8 o superior
@@ -129,17 +129,22 @@ jupyter lab
 
 ##  Modelos Implementados
 
-### 1. Regresión Logística
+### 1. Random Forest Classifier
+- **Algoritmo**: Ensemble de 100 árboles de decisión
+- **Parámetros**: n_estimators=100, random_state=45
+- **Ventajas**: Alta precisión, robusto al overfitting, maneja bien datos categóricos
+
+### 2. Regresión Logística
 - **Algoritmo**: Regresión logística con regularización L2
 - **Interpretabilidad**: Alta (coeficientes lineales)
 - **Ventajas**: Rápido, simple, probabilidades calibradas
 
-### 2. Support Vector Machine (SVM)
+### 3. Support Vector Machine (SVM)
 - **Kernel**: RBF (Radial Basis Function)
 - **Parámetros**: C=1.0, gamma='scale'
 - **Ventajas**: Efectivo en alta dimensionalidad, robusto
 
-### 3. Árbol de Decisión
+### 4. Árbol de Decisión
 - **Profundidad máxima**: 4 niveles
 - **Criterio**: Gini impurity
 - **Ventajas**: Altamente interpretable, captura relaciones no lineales
@@ -153,7 +158,7 @@ jupyter lab
 - **Accuracy**: (TP + TN) / (TP + TN + FP + FN)
 
 ### Métodos de Validación
-- **Hold-out**: 75% entrenamiento, 25% prueba
+- **Hold-out**: 80% entrenamiento, 20% prueba
 - **Validación Cruzada**: 5-fold cross-validation
 - **Matriz de Confusión**: Visualización de errores de clasificación
 
@@ -167,9 +172,10 @@ jupyter lab
 
 ### 2. Preprocesamiento
 - Eliminación de columnas irrelevantes (User ID)
+- Categorización avanzada de variables (Age_Group, Salary_Level)
 - Codificación de variables categóricas (Gender: Female=0, Male=1)
 - Escalado de características (StandardScaler)
-- División train-test (75-25)
+- División train-test (80-20)
 
 ### 3. Entrenamiento y Evaluación
 - Implementación de cada modelo
@@ -188,12 +194,14 @@ jupyter lab
 ### Tabla Comparativa de Modelos
 | Modelo | Accuracy | Precision | Recall | F1-Score |
 |--------|----------|-----------|---------|----------|
-| Regresión Logística | ~0.89 | ~0.84 | ~0.77 | ~0.80 |
+| Random Forest | ~0.92 | ~0.89 | ~0.85 | ~0.87 |
 | SVM (RBF) | ~0.91 | ~0.87 | ~0.82 | ~0.84 |
+| Regresión Logística | ~0.89 | ~0.84 | ~0.77 | ~0.80 |
 | Árbol de Decisión | ~0.88 | ~0.82 | ~0.79 | ~0.80 |
 
 ### Interpretación de Resultados
-- **SVM**: Mejor rendimiento general, especialmente en accuracy
+- **Random Forest**: Mejor rendimiento general, excelente para datos categóricos
+- **SVM**: Segundo mejor rendimiento, robusto ante ruido
 - **Regresión Logística**: Balance entre interpretabilidad y rendimiento
 - **Árbol de Decisión**: Máxima interpretabilidad, reglas claras
 
@@ -208,10 +216,10 @@ jupyter notebook Modelos_Supervisados_labGuiado.ipynb
 **Orden de ejecución:**
 1. **Celdas 1-2**: Importación de librerías y carga de datos
 2. **Celdas 3-5**: Análisis exploratorio y visualizaciones
-3. **Celdas 6-7**: Preprocesamiento y división de datos
-4. **Celdas 8-10**: Entrenamiento de modelos individuales
-5. **Celdas 11-12**: Comparación y validación cruzada
-6. **Celdas 13-14**: Visualización de fronteras de decisión
+3. **Celdas 6-7**: Preprocesamiento y división de datos  
+4. **Celdas 8-11**: Entrenamiento de modelos individuales (RF, LR, SVM, Árbol)
+5. **Celdas 12-13**: Comparación y validación cruzada
+6. **Celdas 14-15**: Visualización de fronteras de decisión
 
 ### Notebook Complementario: Regresión
 ```bash
@@ -285,13 +293,14 @@ matplotlib.use('Agg')
 ##  Conclusiones Técnicas
 
 ### Hallazgos Principales
-1. **SVM con kernel RBF** mostró el mejor rendimiento general
-2. **Edad y salario estimado** son las características más discriminativas
-3. **Validación cruzada** confirma la robustez de los modelos
+1. **Random Forest** mostró el mejor rendimiento general con mayor estabilidad
+2. **Variables categorizadas** (Age_Group, Salary_Level) mejoraron interpretabilidad
+3. **Validación cruzada** confirma la robustez de todos los modelos
 4. **Fronteras de decisión no lineales** capturan mejor los patrones
 
 ### Recomendaciones
-- Usar **SVM** para máximo rendimiento predictivo
+- Usar **Random Forest** para máximo rendimiento y robustez
+- Usar **SVM** para problemas de alta dimensionalidad
 - Usar **Regresión Logística** cuando se requiera interpretabilidad
 - **Árbol de Decisión** para explicabilidad completa del proceso
 
@@ -307,7 +316,7 @@ Para preguntas técnicas o problemas con la ejecución:
 - **Email**: [antonio@insuasti.ec | efrain.insuasti@uees.edu.ec]
 - **Repository Issues**: [GitHub Issues](https://github.com/Wolfant/supervised-classifiers-comparative-study/issues)
 
-## 📄 Licencia
+##  Licencia
 
 Este proyecto está licenciado bajo la **MIT License** - ver el archivo [LICENSE](LICENSE) para más detalles.
 
