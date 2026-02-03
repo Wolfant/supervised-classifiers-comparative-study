@@ -1,50 +1,79 @@
-# Comandos de Configuración del Entorno
 
-## Configuración Inicial (Ejecutar en Terminal)
+##  Configuración del Entorno
 
-### 1. Crear y activar entorno virtual
+### Requisitos Previos
+- Python 3.8 o superior
+- Jupyter Notebook o JupyterLab
+- pip (gestor de paquetes de Python)
+
+### 1. Clonar el Repositorio
+```bash
+git clone https://github.com/tu-usuario/supervised-classifiers-comparative-study.git
+cd supervised-classifiers-comparative-study
+```
+
+### 2. Crear Entorno Virtual (Recomendado)
+
+#### Usando venv:
 ```bash
 # Crear entorno virtual
 python -m venv venv
 
-# Activar (macOS/Linux)
+# Activar entorno virtual
+# En macOS/Linux:
 source venv/bin/activate
-
-# Activar (Windows)
+# En Windows:
 venv\Scripts\activate
 ```
 
-### 2. Instalar dependencias
+#### Usando conda:
 ```bash
+# Crear entorno virtual
+conda create -n ml-classifiers python=3.9
+conda activate ml-classifiers
+```
+
+### 3. Instalar Dependencias
+```bash
+# Instalar todas las dependencias desde requirements.txt
 pip install -r requirements.txt
 ```
 
-### 3. Configurar kernel de Jupyter
+### 4. Configuración del Kernel de Jupyter
+
+#### Opción A: Usar el entorno virtual como kernel
 ```bash
-# Instalar ipykernel
+# Instalar ipykernel en el entorno virtual
 pip install ipykernel
 
-# Agregar kernel
+# Agregar el entorno como kernel de Jupyter
 python -m ipykernel install --user --name=ml-classifiers --display-name="Python (ML Classifiers)"
 ```
 
-### 4. Verificar instalación
+#### Opción B: Verificar que Jupyter esté instalado
 ```bash
-# Listar kernels disponibles
-jupyter kernelspec list
+# Si usaste conda
+conda install jupyter
 
-# Verificar que Python esté en el entorno correcto
-which python
+# Si usaste pip
+pip install jupyter notebook jupyterlab
 ```
 
-### 5. Iniciar Jupyter
+### 5. Iniciar Jupyter Notebook
 ```bash
-# Notebook
+# Iniciar Jupyter Notebook
 jupyter notebook
 
-# Lab
+# O Jupyter Lab
 jupyter lab
 ```
+
+### 6. Seleccionar el Kernel Correcto
+1. Abrir el notebook `Modelos_Supervisados_labGuiado.ipynb`
+2. En el menú: **Kernel → Change Kernel → Python (ML Classifiers)**
+3. Verificar que todas las librerías se importan correctamente ejecutando la primera celda
+
+
 
 ## Comandos de Solución de Problemas
 
